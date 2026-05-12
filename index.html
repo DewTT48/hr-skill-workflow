@@ -367,7 +367,7 @@
           <h3>Built for Corporate HR Usage</h3>
           <ul>
             <li><span class="tick">✓</span><span>เลือก Workflow ตาม HR Function และ Business Pain Point</span></li>
-            <li><span class="tick">✓</span><span>กด Launch Workflow เพื่อคัดลอก Prompt และเปิด AI Tool ที่เลือก</span></li>
+            <li><span class="tick">✓</span><span>กด Launch Workflow เพื่อดาวน์โหลดไฟล์ .md และเปิด AI Tool ที่เลือก</span></li>
             <li><span class="tick">✓</span><span>มี Input Checklist, Output Template และ Responsible AI Notice</span></li>
             <li><span class="tick">✓</span><span>ใช้ร่วมกับ NDA, License Agreement และ Customer-specific License ID</span></li>
           </ul>
@@ -492,8 +492,8 @@
             <li>ตรวจ Input Checklist ก่อนเริ่ม</li>
             <li>กด Launch Workflow</li>
             <li>ยืนยัน License Reminder</li>
-            <li>ระบบคัดลอก Workflow Prompt และเปิด AI Tool ที่เลือก</li>
-            <li>ผู้ใช้วาง Prompt และใส่ข้อมูลตาม Input Required</li>
+            <li>ระบบดาวน์โหลด Workflow .md และเปิด AI Tool ที่เลือก</li>
+            <li>ผู้ใช้แนบไฟล์ .md หรือเปิดไฟล์แล้วคัดลอกเนื้อหาไปวางใน AI Tool</li>
           </ul>
         </div>
         <div class="notice warning">
@@ -534,7 +534,7 @@
         <button class="btn btn-yellow" id="detailTemplateBtn">Copy Output Template</button>
       </div>
       <div class="hidden-prompt-note">
-        Prompt ตัวเต็มจะไม่แสดงบนหน้า Detail เพื่อลดการเปิดเผยโดยไม่จำเป็น ผู้ใช้จะต้องกด Launch Workflow และยืนยันเงื่อนไขก่อนระบบคัดลอก Prompt ไปใช้งาน
+        Prompt ตัวเต็มจะไม่แสดงบนหน้า Detail เพื่อลดการเปิดเผยโดยไม่จำเป็น ผู้ใช้จะต้องกด Launch Workflow และยืนยันเงื่อนไขก่อนระบบสร้างไฟล์ .md สำหรับใช้งาน
       </div>
     </aside>
   </div>
@@ -545,7 +545,7 @@
         <div>
           <span id="launchBadge" class="badge"></span>
           <h2 id="launchTitle"></h2>
-          <p>เลือก AI Tool ที่องค์กรอนุญาต จากนั้นยืนยันเงื่อนไขเพื่อ Launch Workflow</p>
+          <p>เลือก AI Tool ที่องค์กรอนุญาต จากนั้นยืนยันเงื่อนไขเพื่อดาวน์โหลดไฟล์ Workflow .md และเปิด AI Tool</p>
         </div>
         <button class="close-btn" onclick="closeModal('launchBackdrop')">×</button>
       </div>
@@ -561,7 +561,7 @@
 
         <h3>2. License Reminder</h3>
         <div class="terms-box">
-          Workflow Prompt จะถูกคัดลอกไปยัง Clipboard เพื่อใช้งานภายในองค์กรที่ได้รับสิทธิ์เท่านั้น
+          Workflow Prompt จะถูกสร้างเป็นไฟล์ Markdown (.md) สำหรับใช้งานภายในองค์กรที่ได้รับสิทธิ์เท่านั้น
           ห้ามคัดลอก แจกจ่าย ขายต่อ ดัดแปลง หรือใช้สร้างผลิตภัณฑ์แข่งขันโดยไม่ได้รับอนุญาต
         </div>
 
@@ -570,44 +570,49 @@
           <span>ฉันรับทราบว่า Workflow นี้เป็น Licensed IP ใช้ได้เฉพาะภายในองค์กร และต้องตรวจสอบ Output ก่อนใช้งานจริง</span>
         </label>
 
-        <button class="btn btn-green copy-only" id="confirmLaunchBtn">Accept & Launch Workflow</button>
+        <button class="btn btn-green copy-only" id="confirmLaunchBtn">Accept, Download .md & Launch AI</button>
         <button class="btn btn-ghost copy-only" id="copyChecklistBtn">Copy Input Checklist Only</button>
 
         <div class="hidden-prompt-note">
-          หมายเหตุ: ในเวอร์ชัน Static HTML นี้ Prompt ยังถูกคัดลอกไปยังฝั่งผู้ใช้เพื่อใช้งาน จึงควรใช้ร่วมกับ NDA, License Agreement และ License ID เสมอ
+          หมายเหตุ: ในเวอร์ชัน Static HTML นี้ Workflow Prompt จะถูกดาวน์โหลดเป็นไฟล์ .md ไปยังฝั่งผู้ใช้ จึงควรใช้ร่วมกับ NDA, License Agreement และ License ID เสมอ
         </div>
       </div>
     </aside>
   </div>
 
-  <div class="modal-backdrop" id="promptFallbackBackdrop" onclick="backdropClose(event,'promptFallbackBackdrop')">
+  <div class="modal-backdrop" id="downloadBackdrop" onclick="backdropClose(event,'downloadBackdrop')">
     <aside class="modal">
       <div class="modal-head">
         <div>
           <span class="badge cross">Launch</span>
-          <h2>Workflow Prompt Ready</h2>
-          <p id="fallbackMessage">ระบบเตรียม Workflow Prompt ให้แล้ว</p>
+          <h2>Workflow File Downloaded</h2>
+          <p id="downloadMessage">ระบบดาวน์โหลดไฟล์ Workflow .md ให้แล้ว</p>
         </div>
-        <button class="close-btn" onclick="closeModal('promptFallbackBackdrop')">×</button>
+        <button class="close-btn" onclick="closeModal('downloadBackdrop')">×</button>
       </div>
 
-      <div class="launch-status" id="fallbackStatus">
-        <strong>Prompt copied.</strong>
-        <span>ระบบจะเปิด AI Tool ที่เลือกในแท็บใหม่ หาก Prompt ไม่ปรากฏในช่องแชต ให้กด Ctrl/Command + V เพื่อวาง Prompt</span>
+      <div class="launch-status" id="downloadStatus">
+        <strong>Workflow .md downloaded.</strong>
+        <span>ระบบจะเปิด AI Tool ที่เลือกในแท็บใหม่ หาก browser บล็อกการดาวน์โหลด ให้กด Download Again</span>
       </div>
 
       <div class="modal-actions">
-        <button class="btn btn-green" id="manualCopyBtn">Copy Prompt Again</button>
-        <button class="btn btn-yellow" id="selectPromptBtn">Select Prompt Manually</button>
+        <button class="btn btn-green" id="downloadAgainBtn">Download Workflow .md Again</button>
+        <button class="btn btn-navy" id="openToolDownloadBtn">Open Selected AI Tool</button>
       </div>
 
       <div class="hidden-prompt-note">
-        เนื่องจาก Browser ไม่อนุญาตให้แปะ Prompt เข้า AI Tool ให้อัตโนมัติ ผู้ใช้ต้อง Paste Prompt เองในหน้าต่าง AI ที่เปิดขึ้น
+        วิธีใช้: แนบไฟล์ .md ใน AI Tool ที่รองรับ หรือเปิดไฟล์ .md แล้วคัดลอกเนื้อหาไปวางในช่องแชตด้วยตนเอง
       </div>
 
-      <textarea class="fallback-textarea" id="fallbackPrompt" readonly></textarea>
-
-      <button class="btn btn-navy copy-only" id="openToolAgainBtn">Open Selected AI Tool</button>
+      <div class="box" style="margin-top:14px;">
+        <h4>Downloaded File</h4>
+        <ul>
+          <li id="downloadFileName">[workflow-file].md</li>
+          <li>ไฟล์มี License ID, Owner, Company และ Usage Terms อยู่ในเนื้อหา</li>
+          <li>ใช้ได้เฉพาะภายในองค์กรที่ได้รับสิทธิ์เท่านั้น</li>
+        </ul>
+      </div>
     </aside>
   </div>
 
@@ -894,7 +899,7 @@ ${skill.inputs.map(i=>`- [ ] ${i}`).join("\n")}
       openModal("launchBackdrop");
     }
 
-    async function launchSelectedWorkflow(){
+    function launchSelectedWorkflow(){
       if(!selectedSkill) return;
       if(!document.getElementById("acceptTerms").checked){
         toast("Please accept the license reminder first");
@@ -902,42 +907,68 @@ ${skill.inputs.map(i=>`- [ ] ${i}`).join("\n")}
       }
 
       const prompt = buildWorkflowPrompt(selectedSkill);
-      const copied = await copyText(prompt, "Workflow prompt prepared");
-      showPromptFallback(prompt, copied);
+      const fileName = workflowFileName(selectedSkill);
+      const downloaded = downloadMarkdownFile(fileName, prompt);
+      showDownloadComplete(fileName, downloaded);
 
       setTimeout(()=>window.open(selectedTool.url, "_blank", "noopener,noreferrer"), 450);
     }
 
-    function showPromptFallback(prompt, copied){
-      document.getElementById("fallbackPrompt").value = prompt;
-      const status = document.getElementById("fallbackStatus");
-      const msg = document.getElementById("fallbackMessage");
+    function workflowFileName(skill){
+      const safeTitle = skill.title
+        .normalize("NFKD")
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "_")
+        .slice(0, 70);
+      return `HR_AI_Workflow_${String(skill.id).padStart(2,"0")}_${safeTitle}.md`;
+    }
 
-      if(copied){
+    function downloadMarkdownFile(fileName, content){
+      try{
+        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+        toast("Workflow .md downloaded");
+        return true;
+      }catch(e){
+        toast("Download blocked. Try again.");
+        return false;
+      }
+    }
+
+    function showDownloadComplete(fileName, downloaded){
+      const status = document.getElementById("downloadStatus");
+      const msg = document.getElementById("downloadMessage");
+      document.getElementById("downloadFileName").textContent = fileName;
+
+      if(downloaded){
         status.className = "launch-status";
-        status.innerHTML = "<strong>Prompt copied.</strong><span>เปิด AI Tool แล้ว ให้กด Ctrl/Command + V เพื่อวาง Prompt ในช่องแชต</span>";
-        msg.textContent = "ระบบคัดลอก Workflow Prompt ไปยัง Clipboard แล้ว";
+        status.innerHTML = "<strong>Workflow .md downloaded.</strong><span>เปิด AI Tool แล้ว ให้แนบไฟล์ .md หรือเปิดไฟล์แล้วคัดลอกเนื้อหาไปวางในช่องแชต</span>";
+        msg.textContent = "ระบบดาวน์โหลดไฟล์ Workflow .md ให้แล้ว";
       }else{
         status.className = "launch-status warn";
-        status.innerHTML = "<strong>Clipboard blocked.</strong><span>Browser อาจบล็อกการ Copy อัตโนมัติ กรุณากด Copy Prompt Again หรือ Select Prompt Manually</span>";
-        msg.textContent = "ระบบเตรียม Prompt ให้แล้ว แต่ Browser อาจไม่อนุญาตให้ Copy อัตโนมัติ";
+        status.innerHTML = "<strong>Download blocked.</strong><span>Browser อาจบล็อกการดาวน์โหลด กรุณากด Download Workflow .md Again</span>";
+        msg.textContent = "ระบบเตรียม Workflow .md ให้แล้ว แต่ Browser อาจไม่อนุญาตให้ดาวน์โหลดอัตโนมัติ";
       }
 
-      document.getElementById("manualCopyBtn").onclick = async () => {
-        const ok = await copyText(prompt, "Prompt copied again");
-        if(!ok) toast("Please select manually");
+      document.getElementById("downloadAgainBtn").onclick = () => {
+        const prompt = buildWorkflowPrompt(selectedSkill);
+        const ok = downloadMarkdownFile(fileName, prompt);
+        if(!ok) toast("Download blocked. Please check browser settings.");
       };
-      document.getElementById("selectPromptBtn").onclick = () => {
-        const area = document.getElementById("fallbackPrompt");
-        area.focus();
-        area.select();
-        toast("Prompt selected. Press Ctrl/Command + C");
-      };
-      document.getElementById("openToolAgainBtn").onclick = () => {
+      document.getElementById("openToolDownloadBtn").onclick = () => {
         window.open(selectedTool.url, "_blank", "noopener,noreferrer");
       };
 
-      openModal("promptFallbackBackdrop");
+      openModal("downloadBackdrop");
     }
 
     function openModal(id){
@@ -1006,7 +1037,7 @@ ${skill.inputs.map(i=>`- [ ] ${i}`).join("\n")}
       if(e.key === "Escape"){
         closeModal("detailBackdrop");
         closeModal("launchBackdrop");
-        closeModal("promptFallbackBackdrop");
+        closeModal("downloadBackdrop");
       }
     });
 
